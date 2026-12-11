@@ -7,3 +7,6 @@ require("derby.lazy")
 require("luasnip.loaders.from_lua").lazy_load({
 	paths = vim.fn.stdpath("config") .. "/lua/snippets",
 })
+
+vim.cmd.packadd("nvim.undotree")
+vim.opt.undolevels = 200

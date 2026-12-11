@@ -93,7 +93,7 @@ local function toggle_centered_buffer()
 	end
 end
 
-vim.keymap.set("n", "zz", toggle_centered_buffer, { desc = "toggle centered layout" })
+vim.keymap.set("n", "<leader>zz", toggle_centered_buffer, { desc = "toggle centered layout" })
 
 -- compare
 -- enable diff mode for all windows
@@ -111,6 +111,12 @@ vim.keymap.set("n", "<leader>ef", ":nvimtreefindfile<cr>")
 
 -- telescope
 vim.keymap.set("n", "<leader>ff", "<cmd>Telescope find_files<cr>") -- find files within current working directory, respects .gitignore
+vim.keymap.set("n", "<leader>fF", function()
+	require("telescope.builtin").find_files({
+		hidden = true,
+		no_ignore = true,
+	})
+end, { desc = "Find all files (including hidden & gitignored)" })
 vim.keymap.set("n", "<leader>fs", "<cmd>Telescope live_grep<cr>") -- find string in current working directory as you type
 vim.keymap.set("n", "<leader>fc", "<cmd>Telescope grep_string<cr>") -- find string under cursor in current working directory
 vim.keymap.set("n", "<leader>fb", "<cmd>Telescope buffers<cr>") -- list open buffers in current neovim instance

@@ -73,11 +73,18 @@ return {
 			opts.desc = "Show line diagnostics"
 			keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
 
+			opts.desc = "Open diagnostics in quickfix list"
+			keymap.set("n", "<leader>dl", vim.diagnostic.setqflist, opts)
+
 			opts.desc = "Go to previous diagnostic"
-			keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
+			keymap.set("n", "[d", function()
+				vim.diagnostic.jump({ count = -1, float = true })
+			end, opts)
 
 			opts.desc = "Go to next diagnostic"
-			keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
+			keymap.set("n", "]d", function()
+				vim.diagnostic.jump({ count = 1, float = true })
+			end, opts)
 
 			opts.desc = "Show documentation for what is under cursor"
 			keymap.set("n", "K", vim.lsp.buf.hover, opts)
@@ -104,6 +111,7 @@ return {
 		vim.lsp.config["clangd"] = {
 			capabilities = capabilities,
 			on_attach = on_attach,
+			filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
 			settings = { clangd = { format = { style = "file", tabSize = 4 } } },
 		}
 		vim.lsp.config["cmake"] = { capabilities = capabilities, on_attach = on_attach }
@@ -126,36 +134,27 @@ return {
 		}
 		vim.lsp.config["jsonls"] = { capabilities = capabilities, on_attach = on_attach }
 		vim.lsp.config["html"] = { capabilities = capabilities, on_attach = on_attach, filetypes = { "tmpl" } }
-		vim.lsp.config["jdtls"] = {
-			capabilities = capabilities,
-			on_attach = on_attach,
-			cmd = { "jdtls" },
-			filetypes = { "java" },
-			settings = {
-				java = {
-					classpath = "/Library/Java/JavaVirtualMachines/jdk-18.0.1.1.jdk/",
-					formatting = { tabSize = 4 },
-					completeUnimported = true,
-					signatureHelp = { enabled = true },
-					contentProvider = { preferred = "fernflower" },
-					jdt = {
-						completion = { overwrite = true },
-						sources = { organizeImports = { starThreshold = 9999 } },
-					},
-				},
-				editor = { tabSize = 4 },
-			},
-		}
+		-- vim.lsp.config["jdtls"] = {
+		-- 	capabilities = capabilities,
+		-- 	on_attach = on_attach,
+		-- 	cmd = { "jdtls" },
+		-- 	filetypes = { "java" },
+		-- 	settings = {
+		-- 		java = {
+		-- 			classpath = "/Library/Java/JavaVirtualMachines/jdk-18.0.1.1.jdk/",
+		-- 			formatting = { tabSize = 4 },
+		-- 			completeUnimported = true,
+		-- 			signatureHelp = { enabled = true },
+		-- 			contentProvider = { preferred = "fernflower" },
+		-- 			jdt = {
+		-- 				completion = { overwrite = true },
+		-- 				sources = { organizeImports = { starThreshold = 9999 } },
+		-- 			},
+		-- 		},
+		-- 		editor = { tabSize = 4 },
+		-- 	},
+		-- }
 		vim.lsp.config["rust_analyzer"] = { capabilities = capabilities, on_attach = on_attach }
-		vim.lsp.config["sqlls"] = {
-			capabilities = capabilities,
-			on_attach = on_attach,
-			settings = {
-				sqlls = {
-					adapter = "mysql", -- Options: "mysql", "postgres", "sqlite"
-				},
-			},
-		}
 		vim.lsp.config["yamlls"] = { capabilities = capabilities, on_attach = on_attach }
 		vim.lsp.config["pyright"] = { capabilities = capabilities, on_attach = on_attach }
 		vim.lsp.config["terraformls"] = {
@@ -164,6 +163,15 @@ return {
 			cmd = { "terraform-ls", "serve" },
 			filetypes = { "terraform", "hcl" },
 		}
+		vim.lsp.config["buf_ls"] = {
+			-- vim.lsp.config["protols"] = {
+			cmd = { "buf", "lsp", "serve" },
+			filetypes = { "proto" },
+			root_markers = { "buf.yaml", "buf.work.yaml", ".git" },
+			capabilities = capabilities,
+			on_attach = on_attach,
+		}
+		vim.lsp.enable("buf_ls")
 		vim.lsp.config["lua_ls"] = {
 			capabilities = capabilities,
 			on_attach = on_attach,

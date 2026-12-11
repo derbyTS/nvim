@@ -37,6 +37,8 @@ return {
 				"rust",
 				"latex",
 				"hcl",
+				"sql",
+				"proto",
 			},
 		})
 	end,

@@ -24,6 +24,7 @@ return {
 				java = { "clang_format" },
 				c = { "clang_format_custom_c" },
 				cpp = { "clang_format_custom_c" },
+				proto = { "buf" },
 			},
 			format_on_save = {
 				lsp_fallback = false,
